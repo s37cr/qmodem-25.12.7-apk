@@ -49,9 +49,9 @@ jobs:
       - name: Package built .apk files
         run: |
           mkdir -p qmodem-25.12.7-apk
-          find sdk/bin/packages -name "*.apk" -exec cp {} qmodem-25.12.7-apk/ \;
+          find sdk/bin -name "*.apk" -exec cp {} qmodem-25.12.7-apk/ \;
           tar -czf qmodem-25.12.7-apk.tar.gz -C qmodem-25.12.7-apk .
-          ls -lh qmodem-25.12.7-apk/
+          ls -lh qmodem-25.12.7-apk/kmod*
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
