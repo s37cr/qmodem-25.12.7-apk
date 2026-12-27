@@ -33,13 +33,14 @@ jobs:
           echo "src-git qmodem https://${GH_HOST}/${GH_REPO};main" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a -p qmodem
+          cat << 'EOF' >> .config
+          CONFIG_PACKAGE_luci-app-qmodem-next=y
+          CONFIG_PACKAGE_qmodem=y
+          CONFIG_PACKAGE_qmodem-smsd=y
+          CONFIG_PACKAGE_sms-forwarder-next=y
+          EOF
           make defconfig
-          ./scripts/config --enable PACKAGE_luci-app-qmodem-next
-          ./scripts/config --enable PACKAGE_qmodem
-          ./scripts/config --enable PACKAGE_qmodem-smsd
-          ./scripts/config --enable PACKAGE_sms-forwarder-next
-          make defconfig
-          make package/feeds/qmodem/luci-app-qmodem-next/compile -j$(nproc)
+          make package/feeds/qmodem/luci-app-qmodem-next/compile -j$(nproc) V=s
 
       - name: Package built .apk files
         run: |
