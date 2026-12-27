@@ -16,7 +16,9 @@ jobs:
 
       - name: Download OpenWrt 25.12.7 SDK (mediatek/filogic)
         run: |
-          SDK_URL="https://openwrt.org"
+          SDK_HOST="downloads.openwrt.org"
+          SDK_PATH="releases/25.12.7/targets/mediatek/filogic/"
+          SDK_URL="https://${SDK_HOST}/${SDK_PATH}"
           SDK_FILE=$(wget -qO- "$SDK_URL" | grep -o 'openwrt-sdk-25.12.7-mediatek-filogic_[^"]*Linux-x86_64.tar.zst' | head -n 1)
           wget -q "${SDK_URL}${SDK_FILE}"
           tar --zstd -xf "$SDK_FILE"
@@ -25,7 +27,9 @@ jobs:
       - name: Add QModem feed and compile luci-app-qmodem-next
         run: |
           cd sdk
-          echo "src-git qmodem https://github.com" >> feeds.conf.default
+          GH_HOST="github.com"
+          GH_REPO="FUjr/QModem.git"
+          echo "src-git qmodem https://${GH_HOST}/${GH_REPO};main" >> feeds.conf.default
           ./scripts/feeds update -a
           ./scripts/feeds install -a -p qmodem
           make defconfig
