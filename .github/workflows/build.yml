@@ -38,8 +38,12 @@ jobs:
           CONFIG_PACKAGE_qmodem=y
           CONFIG_PACKAGE_qmodem-smsd=y
           CONFIG_PACKAGE_sms-forwarder-next=y
+          CONFIG_PACKAGE_kmod-qmi_wwan_q=y
+          CONFIG_PACKAGE_kmod-qmi_wwan_f=y
+          CONFIG_PACKAGE_kmod-qmi_wwan_s=y
           EOF
           make defconfig
+          make package/feeds/qmodem/qmodem/compile -j$(nproc) V=s
           make package/feeds/qmodem/luci-app-qmodem-next/compile -j$(nproc) V=s
 
       - name: Package built .apk files
